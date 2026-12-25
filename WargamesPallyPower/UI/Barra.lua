@@ -105,7 +105,7 @@ local function tile(name, label)
   b.bless = top:CreateTexture(nil, "ARTWORK"); b.bless:SetTexCoord(0.08, 0.92, 0.08, 0.92)
   b.count = UI.Text(top, 12, C.text, "OUTLINE"); b.time = UI.Text(top, 10, C.dim, "OUTLINE")
   b.label = UI.Line(top, 11); b.label:SetText(label)
-  b.dur = UI.Tex(top, "ARTWORK", C.good); b.dur:SetHeight(2); b.dur:SetPoint("BOTTOMLEFT", 2, 2)
+  b.dur = UI.Tex(top, "ARTWORK", C.good); if ns.Letra and ns.Letra.Barra then ns.Letra:Barra(b.dur) end; b.dur:SetHeight(2); b.dur:SetPoint("BOTTOMLEFT", 2, 2)
   b.hl = b:CreateTexture(nil, "HIGHLIGHT"); b.hl:SetTexture(UI.WHITE); b.hl:SetAllPoints(); b.hl:SetVertexColor(1, 0.9, 0.6, 0.12)
   return b
 end
@@ -187,7 +187,7 @@ local function build()
   for i = 1, 12 do
     local b = CreateFrame("Button", "WargamesPP_Jugador" .. i, p, "SecureActionButtonTemplate"); pop.btns[i] = b
     b:RegisterForClicks("LeftButtonUp", "RightButtonUp"); b:SetWidth(162); b:SetHeight(19); b:SetPoint("TOPLEFT", 4, -4 - (i - 1) * 20)
-    b.bar = UI.Tex(b, "BACKGROUND", C.good, 0.35); b.bar:SetPoint("TOPLEFT"); b.bar:SetPoint("BOTTOMLEFT")
+    b.bar = UI.Tex(b, "BACKGROUND", C.good, 0.35); if ns.Letra and ns.Letra.Barra then ns.Letra:Barra(b.bar) end; b.bar:SetPoint("TOPLEFT"); b.bar:SetPoint("BOTTOMLEFT")
     b.ic = UI.Icon(b, 15); b.ic:SetPoint("LEFT", 2, 0)
     b.n = UI.Line(b, 11); b.n:SetPoint("LEFT", 21, 0); b.n:SetPoint("RIGHT", -44, 0); b.t = UI.Line(b, 11); b.t:SetPoint("RIGHT", -4, 0)
     b.hl = b:CreateTexture(nil, "HIGHLIGHT"); b.hl:SetTexture(UI.WHITE); b.hl:SetAllPoints(); b.hl:SetVertexColor(1, 0.9, 0.6, 0.15)
@@ -342,3 +342,17 @@ local function later() if not soon then soon = true; W:After(0.1, function() soo
 W:Listen("ASSIGN", later); W:Listen("SCANNED", later)
 W:OnLogin(function() W:After(1, later) end)
 W:Slash("barra", "muestra u oculta la barra", function() Bar:Toggle() end)
+
+-- Sitios de las ventanas flotantes: JaidenUI+ los lee y los reparte para que nada se pise.
+-- Cada uno: { id, nombre, ctx = "siempre"|"banda"|"jcj"|"mundo", w, h, marco(), esc(), leer(), poner(pos) }; pos = { punto, relativo, x, y } o nil (de serie)
+do
+	local E = _G.WargamesEstilo or {}; _G.WargamesEstilo = E; E.sitios = E.sitios or {}
+	E.sitios.WargamesPallyPower = function()
+		if not (W.db and W.isPaladin) then return {} end
+		local d = W.db.bar
+		local s, n = d.size or 38, 10
+		local ancho = d.vertical and (d.columns or 1) <= 1 and math.floor(s * 2.7) or s * (d.vertical and d.columns or n)
+		return { { id = "barra", nombre = "Barra de bendiciones", ctx = "banda", seguro = true, w = ancho, h = d.vertical and n * (s + 4) or s * (d.columns or 1), cabecera = 21, marco = function() return f end, esc = function() return d.scale or 1 end,
+			leer = function() return d.point end, poner = function(p) d.point = p or { "LEFT", "LEFT", 220, 80 }; Bar:Refresh() end } }
+	end
+end

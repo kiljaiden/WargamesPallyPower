@@ -6,10 +6,10 @@
 
 Reparte las bendiciones entre los paladines buscando la mejor combinación para la banda que hay de verdad.
 
-![versión](https://img.shields.io/badge/versión-2.0.0-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
+![versión](https://img.shields.io/badge/versión-2.0.1-blue) ![WoW](https://img.shields.io/badge/WoW-3.3.5a-orange) ![idioma](https://img.shields.io/badge/idioma-español-green)
 
 > [!NOTE]
-> **[Descargar la versión 2.0.0](https://github.com/kiljaiden/WargamesPallyPower/releases/latest)**
+> **[Descargar la versión 2.0.1](https://github.com/kiljaiden/WargamesPallyPower/releases/latest)**
 
 <p align="center">
   <img src="captura.png" alt="Wargames Pally Power en el juego" width="900">

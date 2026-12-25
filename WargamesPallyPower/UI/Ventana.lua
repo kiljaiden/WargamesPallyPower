@@ -41,7 +41,7 @@ end
 local function buildNow(pg)
   local a = UI.Card(pg); a:SetPoint("TOPLEFT", 12, -12); a:SetWidth(520); a:SetHeight(88)
   pg.big = UI.Line(a, 30, C.gold); pg.big:SetPoint("TOPLEFT", 16, -14); pg.txt = UI.Line(a, 12, C.dim); pg.txt:SetPoint("TOPLEFT", 110, -24); pg.txt:SetPoint("RIGHT", -12, 0)
-  pg.bg = UI.Tex(a, "ARTWORK", C.rail); pg.bg:SetPoint("BOTTOMLEFT", 16, 16); pg.bg:SetWidth(488); pg.bg:SetHeight(10); pg.fill = UI.Tex(a, "OVERLAY", C.good); pg.fill:SetPoint("LEFT", pg.bg, "LEFT"); pg.fill:SetHeight(10)
+  pg.bg = UI.Tex(a, "ARTWORK", C.rail); pg.bg:SetPoint("BOTTOMLEFT", 16, 16); pg.bg:SetWidth(488); pg.bg:SetHeight(10); pg.fill = UI.Tex(a, "OVERLAY", C.good); if ns.Letra and ns.Letra.Barra then ns.Letra:Barra(pg.fill) end; pg.fill:SetPoint("LEFT", pg.bg, "LEFT"); pg.fill:SetHeight(10)
   local b = UI.Card(pg, "Los paladines", "Interface\\Icons\\Spell_Holy_GreaterBlessingofKings"); b:SetPoint("TOPLEFT", a, "BOTTOMLEFT", 0, -8); b:SetWidth(520); b:SetPoint("BOTTOM", 0, 54)
   pg.pals = UI.List(b, 46, function(r)
     r.n = UI.Line(r, 13); r.n:SetPoint("TOPLEFT", 10, -6); r.n:SetWidth(150); r.s = UI.Line(r, 10, C.dim); r.s:SetPoint("TOPLEFT", 10, -25); r.s:SetPoint("RIGHT", -100, 0)
@@ -334,6 +334,7 @@ Win:Add({ key = "ajustes", order = 7, name = "Ajustes", icon = "Interface\\Icons
   local mm = UI.SwitchRow(c, "Botón en el minimapa", nil, function() return not W.db.minimap.hide end, function(v) W.db.minimap.hide = not v; W.Mini:Apply() end); mm:SetPoint("TOPLEFT", 6, c.y); mm:SetPoint("RIGHT", -6, 0); c.y = c.y - 34
   row(c, "Letra", UI.Choice(c, 160, function() return LT.FontList() end, function() return W.db.letra.font or "" end, function(v) LT:Set("font", v) end))
   row(c, "Tamaño de letra", UI.Slider(c, 140, 0.8, 1.3, 0.05, function() return W.db.letra.letra or 1 end, function(v) LT:Set("letra", v) end))
+  if LT.BarList then row(c, "Barras", UI.Choice(c, 160, function() return LT.BarList() end, function() return W.db.letra.barra or "" end, function(v) LT:Set("barra", v) end)) end
   local w = UI.Button(c, "Centrar la ventana", 240, 26, "soft", function() W.db.win.point = nil; Win:Fit() end); w:SetPoint("TOPLEFT", 14, c.y - 6)
 end })
 local HELP = {
@@ -359,6 +360,8 @@ W:OnLogin(function()
       UI.Menu(s, { { text = "Pally Power", title = true }, { text = "Repartir solo", func = function() W:AutoAssign() end }, { text = "Decirlo en la banda", func = function() W:Report() end },
         { text = "Avisar a quien le falte", func = function() W:Remind(true) end }, { text = "Barra", checked = W.db.bar.shown, func = function() W.Bar:Toggle() end } })
     end, tip = { "Wargames Pally Power", "Clic: abrir la ventana", "Clic derecho: repartir, avisar...", "Arrastra para moverlo" } })
+  ns.Letra.escalaPropia = { leer = function() return W.db.win.scale or 1 end, poner = function(v) W.db.win.scale = v; if Win.frame then Win:Fit() end end }
+  ns.Letra.hayBarras = true
   ns.Letra:Init(function() return W.db.letra end); ns.Letra:Add("WargamesPallyPowerFrame"); ns.Letra:Add("WargamesPP_Barra")
   W:Every(1, function() if Win:IsOpen("ahora") or Win:IsOpen("vivo") then W:Refresh() end end)
 end)

@@ -7,7 +7,7 @@ local W = {}
 ns.W = W
 _G.WargamesPallyPower = W
 W.name, W.player = ADDON, UnitName("player")
-W.version = GetAddOnMetadata(ADDON, "Version") or "2.0.0"
+W.version = GetAddOnMetadata(ADDON, "Version") or "2.0.1"
 W.MEDIA = "Interface\\AddOns\\" .. ADDON .. "\\Media\\"
 W.CREDITO = "Creado por Don Arequipa\nLíder de la Comunidad Wargames"
 

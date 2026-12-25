@@ -4,7 +4,7 @@
 ## Notes: Paladin blessings, auras and seals with a real optimizer and per-player exceptions. Understands PallyPower users.
 ## Notes-esES: Bendiciones, auras y sellos de paladín: reparto que busca la mejor combinación, excepciones por jugador y barra con botón automático. Se entiende con PallyPower.
 ## Notes-esMX: Bendiciones, auras y sellos de paladín: reparto que busca la mejor combinación, excepciones por jugador y barra con botón automático. Se entiende con PallyPower.
-## Version: 2.0.0
+## Version: 2.0.1
 ## X-License: Todos los derechos reservados (ver LICENCIA.txt)
 ## IconTexture: Interface\AddOns\WargamesPallyPower\Media\Logo
 ## SavedVariables: WargamesPallyPowerDB
