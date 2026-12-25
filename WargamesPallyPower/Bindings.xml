@@ -1,0 +1,4 @@
+<Bindings>
+  <Binding name="WARGAMESPP_TOGGLE" header="WARGAMESPP">WargamesPallyPower.Window:Toggle()</Binding>
+  <Binding name="WARGAMESPP_BAR">WargamesPallyPower.Bar:Toggle()</Binding>
+</Bindings>
