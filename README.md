@@ -11,6 +11,10 @@ Reparte las bendiciones entre los paladines buscando la mejor combinación para 
 > [!NOTE]
 > **[Descargar la versión 2.0.0](https://github.com/kiljaiden/WargamesPallyPower/releases/latest)**
 
+<p align="center">
+  <img src="captura.png" alt="Wargames Pally Power en el juego" width="900">
+</p>
+
 ## Funciones
 
 ### Reparto
